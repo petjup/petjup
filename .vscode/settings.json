@@ -1,0 +1,33 @@
+{
+    // ======== Editor 설정 =============================
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    // ======== Pretter 설정 =============================
+    "prettier.singleQuote": true,
+    "prettier.trailingComma": "all",
+    "prettier.semi": true,
+    "prettier.printWidth": 100,
+    "prettier.tabWidth": 4,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+
+    // ======== 🚀 Astro 전용 설정 추가 =============================
+    "[astro]": {
+        // Astro 파일 포맷터로 Prettier를 지정합니다.
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        // 저장 시 자동 포맷팅을 활성화합니다.
+        "editor.formatOnSave": true
+    }
+}

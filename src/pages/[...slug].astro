@@ -1,0 +1,134 @@
+---
+import Layout from "@/components/layouts/Layout.astro";
+
+// 1. 대표 메인 컴포넌트
+import ShopMain from "@/components/views/shop/Shop.astro";
+import FindMain from "@/components/views/find/Find.astro";
+import SearchMain from "@/components/views/Search.astro";
+
+// 2. 쇼핑 서브 컴포넌트
+import Toy from "@/components/views/shop/subMenu/Toy.astro";
+import Food from "@/components/views/shop/subMenu/Food.astro";
+import Goods from "@/components/views/shop/subMenu/Goods.astro";
+import Snack from "@/components/views/shop/subMenu/Snack.astro";
+import Clothing from "@/components/views/shop/subMenu/Clothing.astro";
+
+// 3. 파인더 서브 컴포넌트
+import CatFind from "@/components/views/find/subMenu/CatFind.astro";
+import DogFind from "@/components/views/find/subMenu/DogFind.astro";
+import CatAdopt from "@/components/views/find/subMenu/CatAdopt.astro";
+import DogAdopt from "@/components/views/find/subMenu/DogAdopt.astro";
+import CatPickup from "@/components/views/find/subMenu/CatPickup.astro";
+import DogPickup from "@/components/views/find/subMenu/DogPickup.astro";
+
+import DogMain from "@/components/views/find/DogMain.astro";
+import CatMain from "@/components/views/find/CatMain.astro";
+
+// 4. 💡 상세페이지 컴포넌트 (프로젝트 위치에 맞게 생성/수정해 주세요)
+import ShopDetail from "@/components/views/shop/ShopDetail.astro";
+import FindDetail from "@/components/views/find/FindDetail.astro";
+
+// URL 파싱
+const { slug } = Astro.params;
+const rawSlug = slug ? decodeURIComponent(slug) : "";
+let pathSegments = rawSlug.split("/").filter(Boolean);
+
+// 맨 뒤 경로가 숫자인지 체크하여 ID 분리
+let id: string | null = null;
+const lastSegment = pathSegments[pathSegments.length - 1];
+
+if (lastSegment && /^\d+$/.test(lastSegment)) {
+    id = pathSegments.pop() || null; // 숫자인 경우 배열에서 추출
+}
+
+const mainCategory = pathSegments[0] || "";
+const subGroup = pathSegments[1] || "";
+const subAction = pathSegments[2] || "";
+
+// 매핑 테이블
+const ROUTE_MAP: Record<string, any> = {
+    쇼핑: {
+        DEFAULT: { view: ShopMain, description: "쇼핑몰 메인" },
+        음식: { view: Food, description: "사료 및 먹거리" },
+        간식: { view: Snack, description: "수제 간식" },
+        장난감: { view: Toy, description: "장난감 모음" },
+        용품: { view: Goods, description: "필수 반려용품" },
+        의류: { view: Clothing, description: "반려동물 의류" },
+    },
+    파인더: {
+        DEFAULT: { view: FindMain, description: "파인더 메인" },
+        강아지: {
+            DEFAULT: { view: DogMain, description: "강아지 통합 목록" },
+            찾기: { view: DogFind, description: "실종 강아지 찾기" },
+            입양: { view: DogAdopt, description: "강아지 입양" },
+            보호: { view: DogPickup, description: "강아지 보호" },
+        },
+        고양이: {
+            DEFAULT: { view: CatMain, description: "고양이 통합 목록" },
+            찾기: { view: CatFind, description: "실종 고양이 찾기" },
+            입양: { view: CatAdopt, description: "고양이 입양" },
+            보호: { view: CatPickup, description: "고양이 보호" },
+        },
+    },
+    검색: {
+        DEFAULT: { view: SearchMain, description: "통합 검색" },
+    },
+};
+
+const currentMain = ROUTE_MAP[mainCategory];
+let targetRoute = null;
+
+if (currentMain) {
+    // 💡 ID가 존재하는 경우: 상세페이지 컴포넌트로 연결
+    if (id) {
+        if (mainCategory === "쇼핑") {
+            targetRoute = {
+                view: ShopDetail,
+                description: `쇼핑 상품 #${id} 상세정보`,
+            };
+        } else if (mainCategory === "파인더") {
+            targetRoute = {
+                view: FindDetail,
+                description: `파인더 게시글 #${id} 상세정보`,
+            };
+        }
+    }
+    // ID가 없는 경우: 일반 목록/메인 페이지 연결
+    else {
+        if (!subGroup) {
+            targetRoute = currentMain["DEFAULT"];
+        } else {
+            if (mainCategory === "쇼핑") {
+                targetRoute = currentMain[subGroup];
+            } else if (mainCategory === "파인더") {
+                const petGroup = currentMain[subGroup];
+                if (petGroup) {
+                    const actionKey = subAction !== "" ? subAction : "DEFAULT";
+                    targetRoute = petGroup[actionKey];
+                }
+            }
+        }
+    }
+}
+
+if (!targetRoute || !targetRoute.view) {
+    return Astro.redirect("/Page404");
+}
+
+const ViewComponent = targetRoute.view;
+---
+
+<Layout
+    title={`${mainCategory}${subGroup ? ` > ${subGroup}` : ""}${subAction ? ` > ${subAction}` : ""}${id ? ` (#${id})` : ""}`}
+    description={targetRoute.description}
+>
+    <main>
+        <!-- 상세페이지 컴포넌트인 경우 id와 카테고리 정보 전달 -->
+        <ViewComponent
+            id={id}
+            mainCategory={mainCategory}
+            subGroup={subGroup}
+            subAction={subAction}
+        />
+    </main>
+</Layout>

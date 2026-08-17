@@ -1,0 +1,94 @@
+---
+import Layout from "@/components/layouts/Layout.astro";
+---
+
+<Layout title="페이지를 찾을 수 없습니다" isCenter={true}>
+    <main class="error-container">
+        <div class="error-code">404</div>
+        <div class="error-badge">PAGE NOT FOUND</div>
+
+        <h1 class="error-title">원하시는 페이지를 찾을 수 없습니다.</h1>
+        <p class="error-description">
+            찾으시려는 페이지의 주소가 잘못 입력되었거나,<br />
+            주소가 변경 또는 삭제되어 요청하신 페이지를 볼 수 없습니다.
+        </p>
+
+        <div class="button-group">
+            <a href="/" class="btn-theme">홈으로 이동</a>
+            <button type="button" onclick="history.back()" class="btn-secondary"
+                >이전 페이지</button
+            >
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .error-container {
+        text-align: center;
+        max-width: 480px;
+        width: 100%;
+        padding: 2.5rem 2rem;
+        background-color: var(--color-base-100);
+        border-radius: var(--radius-selector, 1rem);
+        box-shadow: var(--custom-shadow);
+    }
+
+    .error-code {
+        font-size: 5rem;
+        font-weight: 900;
+        line-height: 1;
+        color: var(--color-primary);
+        letter-spacing: -0.05em;
+    }
+
+    .error-badge {
+        display: inline-block;
+        margin-top: 0.5rem;
+        margin-bottom: 1.5rem;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        background-color: var(--color-base-200);
+        border-radius: 9999px;
+    }
+
+    .error-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--color-base-content);
+        word-break: keep-all;
+    }
+
+    .error-description {
+        font-size: 0.95rem;
+        color: var(--color-base-content);
+        opacity: 0.8;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        word-break: keep-all;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+    }
+
+    /* 보조 버튼 스타일 */
+    .btn-secondary {
+        background-color: var(--color-base-200);
+        color: var(--color-base-content);
+        font-weight: 700;
+        border: none;
+        border-radius: var(--radius-field, 0.5rem);
+        padding: 0.6rem 1.2rem;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+        opacity: 0.8;
+    }
+</style>

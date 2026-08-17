@@ -1,0 +1,9 @@
+---
+// src/components/views/shop/ShopDetail.astro
+const { id, subGroup } = Astro.props;
+---
+
+<div class="detail-page">
+    <h2>[{subGroup}] 상품 상세페이지</h2>
+    <p>요청된 상품 ID: <strong>{id}</strong></p>
+</div>

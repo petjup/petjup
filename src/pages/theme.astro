@@ -1,0 +1,48 @@
+---
+// Layout.astro
+import "../styles/theme-global.css";
+---
+
+<html lang="ko" data-theme="general">
+    <head>
+        <meta charset="utf-8" />
+        <title>PetJup</title>
+    </head>
+    <body>
+        <!-- 테마 변경 버튼예시 -->
+        <div style="padding: 1rem; display: flex; gap: 0.5rem;">
+            <button
+                type="button"
+                class="btn-theme"
+                onclick="setTheme('general')">기본</button
+            >
+            <button type="button" class="btn-theme" onclick="setTheme('dog')"
+                >🐶 강아지</button
+            >
+            <button type="button" class="btn-theme" onclick="setTheme('cat')"
+                >🐱 고양이</button
+            >
+        </div>
+
+        <!-- 카드 예시 -->
+        <div
+            class="shadow-card"
+            style="padding: 2rem; margin: 1rem; border-radius: 0.5rem; background: var(--color-base-200);"
+        >
+            <h2>테마 적용 카드리스트</h2>
+            <p>현재 테마 변수가 자동으로 변경됩니다.</p>
+        </div>
+
+        <script is:inline>
+            // 테마 변경 함수 및 localStorage 저장
+            function setTheme(themeName) {
+                document.documentElement.setAttribute("data-theme", themeName);
+                localStorage.setItem("theme", themeName);
+            }
+
+            // 페이지 로드시 저장된 테마 불러오기
+            const savedTheme = localStorage.getItem("theme") || "general";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        </script>
+    </body>
+</html>

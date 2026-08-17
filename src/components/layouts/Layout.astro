@@ -1,0 +1,119 @@
+---
+import "@/css/normalize.css";
+import "@/css/theme.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    isCenter?: boolean;
+}
+
+// 2. 기본값 정의 (브랜드 상수)
+const defaultBrand = "펫줍.닷컴";
+const defaultDescription =
+    "강아지, 고양이 프리미엄 반려동물 용품 쇼핑몰, 실종 반려동물 찾기, 유기동물 제보 및 입양/분양 플랫폼";
+const defaultImage = "/default-og-image.png"; // public/default-og-image.png 경로에 배치
+
+// 3. Astro.props로부터 값 추출 및 안전한 Fallback(대체값) 처리
+const { title, description, image, isCenter = false } = Astro.props;
+
+const pageTitle = title ? `${title} | ${defaultBrand}` : defaultBrand;
+const ogTitle = title || defaultBrand;
+const finalDescription = description || defaultDescription;
+
+// site 설정이 유효할 때만 URL 인스턴스 생성
+const baseUrl = Astro.site ?? Astro.url.origin;
+const ogImage = new URL(image || defaultImage, baseUrl).href;
+const canonicalUrl = new URL(Astro.url.pathname, baseUrl).href;
+
+// 서버 측 테마 설정
+const savedThemeCookie = Astro.cookies.get("pet-theme")?.value;
+const initialTheme = savedThemeCookie || "dog";
+---
+
+<!doctype html>
+<html lang="ko" data-theme={initialTheme}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+
+        <link rel="canonical" href={canonicalUrl} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={finalDescription} />
+        <meta name="robots" content="index, follow" />
+
+        <!-- 오픈 그래프 (OG) & 트위터 메타 태그 -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={defaultBrand} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={finalDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:alt" content={pageTitle} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:description" content={finalDescription} />
+        <meta name="twitter:image" content={ogImage} />
+
+        <!-- 클라이언트 테마 복원 스크립트 (SSR 쿠키 및 LocalStorage 동기화) -->
+        <script is:inline>
+            (function () {
+                const savedTheme = localStorage.getItem("pet-theme");
+                if (savedTheme) {
+                    document.documentElement.setAttribute(
+                        "data-theme",
+                        savedTheme,
+                    );
+                }
+            })();
+        </script>
+    </head>
+    <body>
+        <!-- 메인/로그인/회원가입/공사중이 아닐 때만 general-page(1200px) 클래스를 입힙니다 -->
+        <div class={isCenter ? "center-container" : "general-page"}>
+            <slot />
+        </div>
+    </body>
+</html>
+<style>
+    /* Layout 전용 Body 기본 설정 */
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100vh;
+    }
+
+    /* 일반 서브 페이지들을 위한 1200px 중앙 정렬 스타일 */
+    .general-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 10px; /* 모바일 환경 최소 여백 확보 */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 💡 추가된 부분 (PC 화면): 화면 폭이 1200px 이상이 되면 좌우 여백을 없앱니다. */
+    @media (min-width: 1200px) {
+        .general-page {
+            padding: 0 0; /* 또는 padding: 0; */
+        }
+    }
+
+    /* 로그인, 회원가입, 공사중 등을 위한 화면 정중앙 정렬 스타일 */
+    .center-container {
+        display: flex; /* 💡 필수: 정렬 속성을 활성화하기 위해 추가 */
+        flex-direction: column; /* 💡 내부 요소들이 세로로 배치되도록 설정 */
+        justify-content: center; /* 수평(가로) 기준 중앙 정렬 */
+        align-items: center; /* 수직(세로) 기준 중앙 정렬 */
+        width: 100%; /* 가로폭 꽉 채우기 */
+        min-height: 100vh; /* 뷰포트 높이 기준 최소 100% 확보 */
+        background-color: #f3f4f6;
+        box-sizing: border-box;
+        padding: 20px; /* 모바일 기기에서 화면에 딱 붙는 현상 방지 */
+    }
+</style>

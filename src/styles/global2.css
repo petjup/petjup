@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* 1. daisyUI v5 메인 플러그인 로드 */
+@plugin "daisyui" {
+    themes: general, dog, cat;
+}
+
+/* 2. 폰트 등록 */
+@font-face {
+    font-family: "Maplestory";
+    src: url("/fonts/Maplestory-Light.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Maplestory";
+    src: url("/fonts/Maplestory-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* 3. daisyUI v5 공식 테마 주입 (내장 컴포넌트 제어) */
+@plugin "daisyui/theme" {
+    name: "general";
+    default: true;
+    --color-primary: #7f8c8d;
+    --color-primary-content: #ffffff;
+    --color-base-100: #f8f9fa;
+    --color-base-200: #e9ecef;
+    --color-base-content: #2c3e50;
+
+    --radius-field: 0.5rem;
+    --radius-selector: 0.5rem;
+}
+
+@plugin "daisyui/theme" {
+    name: "dog"; /* 🐶 강아지 테마 */
+    --color-primary: #4a90e2;
+    --color-primary-content: #ffffff;
+    --color-base-100: #ffffff;
+    --color-base-200: #eff6ff;
+    --color-base-content: #2c3e50;
+
+    --radius-field: 0.5rem;
+    --radius-selector: 0.5rem;
+}
+
+@plugin "daisyui/theme" {
+    name: "cat"; /* 🐱 고양이 테마 */
+    --color-primary: #ffa6c9;
+    --color-primary-content: #332222; /* 대비율 보완 */
+    --color-base-100: #ffffff;
+    --color-base-200: #fdf2f8;
+    --color-base-content: #332222;
+
+    --radius-field: 0.5rem;
+    --radius-selector: 0.5rem;
+}
+
+/* 4. 커스텀 CSS 변수 스키마 (그림자 및 상태 보조 변수) */
+:root,
+[data-theme="general"] {
+    --custom-main: var(--color-primary);
+    --custom-hover: #616a6b;
+    --custom-shadow: 0 10px 25px -5px rgba(127, 140, 141, 0.12);
+    --custom-shadow-hover: 0 15px 30px -5px rgba(127, 140, 141, 0.22);
+}
+
+[data-theme="dog"] {
+    --custom-main: var(--color-primary);
+    --custom-hover: #357abd;
+    --custom-shadow: 0 10px 25px -5px rgba(74, 144, 226, 0.12);
+    --custom-shadow-hover: 0 15px 30px -5px rgba(74, 144, 226, 0.22);
+}
+
+[data-theme="cat"] {
+    --custom-main: var(--color-primary);
+    --custom-hover: #ec8fa7;
+    --custom-shadow: 0 10px 25px -5px rgba(255, 166, 201, 0.18);
+    --custom-shadow-hover: 0 15px 30px -5px rgba(255, 166, 201, 0.28);
+}
+
+/* 5. Tailwind v4 컴파일러 테마 맵핑 */
+@theme {
+    --font-maplestory:
+        "Maplestory", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-maple: var(--font-maplestory);
+}
+
+/* 6. 글로벌 기본 HTML 스타일링 */
+body {
+    font-family: var(--font-maplestory);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    @apply transition-colors duration-300 ease-in-out;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.logo,
+.menu-item,
+.product-name,
+.intro-name {
+    @apply leading-[1.4] font-bold tracking-tight;
+}
+
+/* 7. 인풋 포커스 보정 */
+.input:focus,
+.input:focus-within {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+/* 8. 커스텀 유틸리티 클래스 */
+@utility btn-theme {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content); /* 동적 테마 텍스트 색상 연동 */
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    border: none;
+    border-radius: var(--radius-field, 0.5rem);
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover {
+        background-color: var(--custom-hover);
+    }
+}
+
+@utility bg-theme-bg-light {
+    background-color: var(--color-base-200);
+}
+
+@utility text-text-main {
+    color: var(--color-base-content);
+}
+
+@utility shadow-card {
+    box-shadow: var(--custom-shadow);
+    transition: box-shadow 0.2s ease-in-out;
+
+    &:hover {
+        box-shadow: var(--custom-shadow-hover);
+    }
+}

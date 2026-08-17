@@ -1,0 +1,71 @@
+/* 1. 기본 테마 (general) */
+:root,
+[data-theme="general"] {
+    --color-primary: #7f8c8d;
+    --color-primary-content: #ffffff;
+    --color-base-100: #f8f9fa;
+    --color-base-200: #e9ecef;
+    --color-base-content: #2c3e50;
+
+    --custom-hover: #616a6b;
+    --custom-shadow: 0 10px 25px -5px rgba(127, 140, 141, 0.12);
+    --custom-shadow-hover: 0 15px 30px -5px rgba(127, 140, 141, 0.22);
+}
+
+/* 2. 강아지 테마 (dog) */
+[data-theme="dog"] {
+    --color-primary: #4a90e2;
+    --color-primary-content: #ffffff;
+    --color-base-100: #ffffff;
+    --color-base-200: #eff6ff;
+    --color-base-content: #2c3e50;
+
+    --custom-hover: #357abd;
+    --custom-shadow: 0 10px 25px -5px rgba(74, 144, 226, 0.12);
+    --custom-shadow-hover: 0 15px 30px -5px rgba(74, 144, 226, 0.22);
+}
+
+/* 3. 고양이 테마 (cat) */
+[data-theme="cat"] {
+    --color-primary: #ffa6c9;
+    --color-primary-content: #332222;
+    --color-base-100: #ffffff;
+    --color-base-200: #fdf2f8;
+    --color-base-content: #332222;
+
+    --custom-hover: #ec8fa7;
+    --custom-shadow: 0 10px 25px -5px rgba(255, 166, 201, 0.18);
+    --custom-shadow-hover: 0 15px 30px -5px rgba(255, 166, 201, 0.28);
+}
+
+/* 4. 공통 컴포넌트 클래스 정의 */
+body {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.btn-theme {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-theme:hover {
+    background-color: var(--custom-hover);
+}
+
+.shadow-card {
+    box-shadow: var(--custom-shadow);
+    transition: box-shadow 0.2s ease;
+}
+
+.shadow-card:hover {
+    box-shadow: var(--custom-shadow-hover);
+}
